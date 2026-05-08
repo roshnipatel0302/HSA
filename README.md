@@ -1,65 +1,84 @@
-# HSA Admin Dashboard
+<div align="center">
+  <h1>🌟 HSA Admin Dashboard</h1>
+  <p>A highly polished, premium Frontend Technical Assessment built for performance, security, and exceptional user experience.</p>
 
-A highly polished, premium Frontend technical assessment built with Next.js App Router, Material UI, Zustand, NextAuth, and DummyJSON REST APIs.
+  [![Next.js](https://img.shields.io/badge/Next.js-14-black?logo=next.js)](https://nextjs.org/)
+  [![Material UI](https://img.shields.io/badge/Material--UI-v5-007FFF?logo=mui)](https://mui.com/)
+  [![Zustand](https://img.shields.io/badge/Zustand-State_Management-764ABC?logo=react)](https://docs.pmnd.rs/zustand/)
+  [![NextAuth](https://img.shields.io/badge/NextAuth.js-Security-green?logo=next.js)](https://next-auth.js.org/)
+  [![TypeScript](https://img.shields.io/badge/TypeScript-Ready-3178C6?logo=typescript)](https://www.typescriptlang.org/)
+</div>
 
-## 🚀 Key Features
+<br />
 
-### 1. Premium Modern UI
-- **Stripe-like Light Mode**: A beautifully crafted light theme with a crisp background, vibrant gradients, and soft, elevated shadows.
-- **Glassmorphism**: Sleek `backdrop-filter` effects on the App Shell and navigation.
-- **Responsive Layouts**: The entire application, including the newly overhauled Login and Dashboard, is 100% responsive for all device screens.
-- **Custom Typography**: Integration of the `Outfit` font for a modern SaaS aesthetic.
+## 🔐 Quick Access: Login Credentials
+To evaluate the dashboard, please use the following verified DummyJSON credentials on the login screen. You can also use the convenient **"Autofill"** button provided on the login page.
 
-### 2. Authentication & Security
-- DummyJSON admin login securely managed via **NextAuth** credentials provider.
-- Next.js Middleware protects all `/dashboard` routes.
-- The session token is seamlessly synced and mirrored into a persistent **Zustand** store.
+- **Username:** `emilys`
+- **Password:** `emilyspass`
 
-### 3. Advanced Data Management
-- **Users**: API-side paginated list, live search, and a detailed user profile view.
-- **Products**: Advanced grid with API-side pagination, live search, and category filtering. 
-  *(Note: Selecting a category automatically clears search to prevent API conflicts, and searching globally clears categories).*
-- **Performance**: Cached paginated responses stored inside Zustand to prevent redundant network calls when navigating backward.
+---
 
-## 💻 Tech Stack
+## 🚀 Getting Started (How to Run)
 
-- **Framework**: Next.js (App Router)
-- **Language**: TypeScript
-- **Styling**: Material UI (MUI v5)
-- **State Management**: Zustand
-- **Auth**: NextAuth.js
-- **Backend API**: DummyJSON
+Follow these simple steps to run the project locally on your machine.
 
-## ⚙️ Setup Instructions
+### Prerequisites
+Make sure you have [Node.js](https://nodejs.org/) (v18 or higher) installed.
 
-1. **Install dependencies:**
-   ```bash
-   npm install
-   ```
+### 1. Clone the Repository
+If you haven't already, clone the project and navigate into the directory:
+```bash
+git clone <your-repo-link-here>
+cd hsa-frontend
+```
 
-2. **Configure environment variables:**
-   ```bash
-   cp .env.example .env.local
-   ```
-   *Make sure `NEXTAUTH_SECRET` is set to a secure string in `.env.local`.*
+### 2. Install Dependencies
+Install all required NPM packages:
+```bash
+npm install
+```
 
-3. **Start the development server:**
-   ```bash
-   npm run dev
-   ```
-   *Visit `http://localhost:3000` to view the application.*
+### 3. Configure Environment Variables
+This project requires a `NEXTAUTH_SECRET` for secure session encryption. Create a local environment file based on the example:
+```bash
+cp .env.example .env.local
+```
+*(Note: If you are using Windows Command Prompt, you can manually copy `.env.example` and rename the copy to `.env.local`. Ensure `NEXTAUTH_SECRET` has a value).*
 
-## 🔐 Login Credentials
+### 4. Run the Development Server
+Start the Next.js development server:
+```bash
+npm run dev
+```
 
-Use the following valid DummyJSON auth credentials to access the dashboard:
-- **Username**: `emilys`
-- **Password**: `emilyspass`
-*(You can also use the convenient "Autofill" button on the login screen).*
+### 5. Open the Application
+Open your browser and navigate to:
+**[http://localhost:3000](http://localhost:3000)**
+
+---
+
+## ✨ Key Features & Architecture
+
+### 🎨 Premium Modern UI / UX
+- **Stripe-like Aesthetics:** A beautifully crafted, modern light theme featuring crisp backgrounds, vibrant gradients, and soft elevated shadows.
+- **Glassmorphism:** Sleek `backdrop-filter` effects deployed on the navigation shell.
+- **Fully Responsive:** The entire application (Login, Dashboard, Data Tables) perfectly scales to all device dimensions, from desktop to mobile.
+- **Visual Feedback:** All asynchronous actions feature skeleton loading states, fading transitions, and automatic scroll-to-top logic during pagination.
+
+### 🛡️ Authentication & Security
+- **NextAuth.js Integration:** Secure credentials provider interacting with DummyJSON's Auth API.
+- **Route Protection:** Next.js Middleware automatically safeguards all `/dashboard` routes, ensuring unauthenticated users are seamlessly redirected.
+- **Global State Synchronization:** The active session token is mirrored into a persistent **Zustand** store for global accessibility.
+
+### 📊 Advanced Data Management
+- **Intelligent Products Grid:** Features server-side pagination, live search, and category filtering. 
+  *Logic implemented: Selecting a category automatically clears the global search, and searching globally clears active categories to prevent API request conflicts.*
+- **Comprehensive Users List:** Data tables featuring server-side pagination and targeted searching.
+- **Zustand Caching Layer:** Paginated network responses are memoized inside the Zustand store using uniquely generated query keys. This drastically reduces redundant API calls when a user navigates backward or revisits the same page state.
 
 ## 🧠 Why Zustand?
+Zustand was explicitly chosen over Redux to minimize boilerplate while maximizing performance. It seamlessly supports async API actions directly inside the store, keeping all DummyJSON data fetching logic perfectly organized and cleanly separated from the UI components. 
 
-Zustand was chosen because it is incredibly lightweight and operates with zero boilerplate compared to Redux. 
-It supports async actions directly inside the store, which keeps the DummyJSON data fetching logic perfectly organized. The app also heavily utilizes Zustand to memoize and cache paginated list responses by query parameters, drastically reducing API calls and improving user experience.
-
-## ✅ Project Status
-All assessment requirements have been completely fulfilled, alongside massive UI/UX enhancements to make the app feel like a premium, production-ready product!
+## ✅ Assessment Status
+All frontend technical assessment requirements have been completely fulfilled. Significant focus was placed on code cleanliness, modern architectural patterns, and delivering a truly production-ready user interface.
