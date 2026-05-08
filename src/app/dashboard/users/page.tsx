@@ -47,6 +47,7 @@ export default function UsersPage() {
 
   const handlePageChange = useCallback((_: unknown, nextPage: number) => {
     setPage(nextPage);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
   const handleRowsPerPageChange = useCallback((event: ChangeEvent<HTMLInputElement>) => {
@@ -94,7 +95,20 @@ export default function UsersPage() {
       </Card>
 
       {error ? <ErrorView message={error} /> : null}
-      {loading && users.length === 0 ? <LoadingView label="Loading users" /> : <UserTable users={users} />}
+      
+      {loading && users.length === 0 ? (
+        <LoadingView label="Loading users" />
+      ) : (
+        <Box 
+          sx={{ 
+            opacity: loading ? 0.5 : 1, 
+            transition: "opacity 0.2s",
+            pointerEvents: loading ? "none" : "auto" 
+          }}
+        >
+          <UserTable users={users} />
+        </Box>
+      )}
 
       <TablePagination
         component="div"

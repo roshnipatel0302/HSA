@@ -68,6 +68,7 @@ export default function ProductsPage() {
 
   const handlePageChange = useCallback((_: unknown, nextPage: number) => {
     setPage(nextPage);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
   const handleRowsPerPageChange = useCallback((event: ChangeEvent<HTMLInputElement>) => {
@@ -131,16 +132,25 @@ export default function ProductsPage() {
       </Card>
 
       {error ? <ErrorView message={error} /> : null}
+      
       {loading && products.length === 0 ? (
         <LoadingView label="Loading products" />
       ) : (
-        <Grid container spacing={3}>
-          {products.map((product) => (
-            <Grid key={product.id} size={{ xs: 12, sm: 6, lg: 4, xl: 3 }}>
-              <ProductCard product={product} />
-            </Grid>
-          ))}
-        </Grid>
+        <Box 
+          sx={{ 
+            opacity: loading ? 0.5 : 1, 
+            transition: "opacity 0.2s",
+            pointerEvents: loading ? "none" : "auto" 
+          }}
+        >
+          <Grid container spacing={3}>
+            {products.map((product) => (
+              <Grid key={product.id} size={{ xs: 12, sm: 6, lg: 4, xl: 3 }}>
+                <ProductCard product={product} />
+              </Grid>
+            ))}
+          </Grid>
+        </Box>
       )}
 
       <TablePagination
