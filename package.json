@@ -9,9 +9,18 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "next": "16.2.5",
-    "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@mui/icons-material": "7.3.4",
+    "@mui/material": "7.3.4",
+    "@mui/material-nextjs": "7.3.5",
+    "@panva/hkdf": "^1.2.1",
+    "next": "15.5.16",
+    "next-auth": "4.24.11",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-transition-group": "^4.4.5",
+    "zustand": "^5.0.13"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -19,7 +28,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.2.5",
+    "eslint-config-next": "15.5.16",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
